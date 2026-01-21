@@ -37,6 +37,8 @@ const translations = {
         history_p2: "Depuis nos débuts, nous avons accompagné startups et grandes entreprises dans leur transformation numérique, en gardant toujours la même philosophie : <span class=\"text-white font-medium\">la simplicité au service de l'efficacité.</span>",
         history_stat_projects: "Projets Livrés",
         history_stat_years: "Années d'Expertise",
+        processing_title: "Traitement en cours",
+        processing_desc: "Votre demande de réservation est en cours de traitement...",
         months: ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
     },
     en: {
@@ -77,6 +79,8 @@ const translations = {
         history_p2: "Since our beginnings, we have accompanied startups and large companies in their digital transformation, always keeping the same philosophy: <span class=\"text-white font-medium\">simplicity at the service of efficiency.</span>",
         history_stat_projects: "Projects Delivered",
         history_stat_years: "Years of Expertise",
+        processing_title: "Processing",
+        processing_desc: "Your reservation request is being processed...",
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     }
 };
@@ -203,6 +207,23 @@ const Mentorship = {
 
     init() {
         this.renderCalendar();
+        this.initFormListener();
+    },
+
+    initFormListener() {
+        const form = document.getElementById('bookingForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const modal = document.getElementById('processingModal');
+                if (modal) modal.classList.remove('hidden');
+
+                // Submit form after a delay to show the modal
+                setTimeout(() => {
+                    form.submit();
+                }, 2000);
+            });
+        }
     },
 
     changeMonth(delta) {
@@ -301,7 +322,7 @@ const Mentorship = {
         if (btn) {
             // This is tricky to select back the exact button without ID, but for now the alert is enough or we rely on the modal closing.
         }
-        alert(`Créneau sélectionné : ${document.getElementById('inputDate').value} à ${time}`);
+        // Removed alert as per user request
     }
 };
 

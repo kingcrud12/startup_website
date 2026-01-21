@@ -412,6 +412,20 @@
         </div>
     </div>
 
+    <!-- Processing Modal -->
+    <div id="processingModal" class="fixed inset-0 z-[70] hidden">
+        <div class="absolute inset-0 bg-slate-900/90 backdrop-blur-sm"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm p-8 bg-slate-800 rounded-2xl border border-white/10 shadow-2xl text-center transform transition-all">
+            <div class="w-16 h-16 bg-brand-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-3xl text-brand-400 animate-pulse">hourglass_top</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2" data-i18n="processing_title">Traitement en cours</h3>
+            <p class="text-slate-400 mb-6" data-i18n="processing_desc">Votre demande de réservation est en cours de
+                traitement...</p>
+        </div>
+    </div>
+
 </body>
 
 </html>
