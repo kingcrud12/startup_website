@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-tech | L'Humain au cœur de la Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9', // Sky blue
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        slate: {
+                            850: '#1e293b', // Custom dark slate
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            /* Slate 900 */
+            color: #f1f5f9;
+            /* Slate 100 */
+        }
+
+        .carousel-slide {
+            transition: all 1s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header -->
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/5"></header>
+
+    <!-- Hero Section (Carousel) -->
+    <section class="h-screen w-full relative overflow-hidden pt-20">
+
+        <!-- Slide 1: Video & Human Content -->
+        <div class="carousel-slide flex items-center justify-center opacity-100 z-10">
+            <!-- Video Background -->
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-slate-900/70 z-10"></div> <!-- Overlay -->
+                <!-- Placeholder Video - looping office scene -->
+                <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                    <source src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4"
+                        type="video/mp4">
+                    <!-- Backup content if video fails -->
+                    <div class="w-full h-full bg-slate-800 flex items-center justify-center">Video Placeholder</div>
+                </video>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-20 text-center">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-brand-500/20 text-brand-400 text-sm font-semibold mb-6 border border-brand-500/20"
+                    data-i18n="slide_1_tag">
+                    Collaboration & Innovation
+                </span>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-8 text-white">
+                    <span data-i18n="slide_1_title">L'Humain au cœur<br>de la Technologie</span>
+                </h1>
+                <p class="text-xl text-slate-200 max-w-2xl mx-auto font-light" data-i18n="slide_1_subtitle">
+                    Nous croyons que les meilleures solutions logicielles naissent de la synergie entre talents humains
+                    et intelligence numérique.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Tech Content (Original) -->
+        <div class="carousel-slide flex items-center justify-center opacity-0 z-0 bg-slate-900">
+            <!-- Subtle background abstract -->
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-900/20 to-transparent"></div>
+
+            <div class="container mx-auto px-6 relative z-20 text-center">
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-8">
+                    <span data-i18n="hero_title_1">L'avenir des</span><br>
+                    <span class="text-brand-500" data-i18n="hero_title_2">Solutions Logicielles</span>
+                </h1>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10" data-i18n="hero_subtitle">
+                    Nous transformons vos idées en réalités numériques avec des technologies de pointe et un design
+                    d'exception.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#projects"
+                        class="px-8 py-3 rounded-full bg-brand-600 hover:bg-brand-500 transition-colors font-medium text-white shadow-lg shadow-brand-500/25"
+                        data-i18n="view_projects">
+                        Nos Projets
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Notre Approche -->
+    <section id="approach" class="py-24 bg-slate-900 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="approach_title">Notre Approche</h2>
+                <div class="w-16 h-1 bg-brand-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div
+                        class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">groups</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white" data-i18n="approach_card1_title">Centré Utilisateur
+                    </h3>
+                    <p class="text-slate-400 leading-relaxed" data-i18n="approach_card1_desc">
+                        Chaque ligne de code est pensée pour l'utilisateur final. Nous priorisons l'expérience et
+                        l'accessibilité avant tout.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div
+                        class="w-12 h-12 bg-teal-500/20 rounded-lg flex items-center justify-center mb-6 text-teal-400 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">rocket_launch</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white" data-i18n="approach_card2_title">Méthode Agile</h3>
+                    <p class="text-slate-400 leading-relaxed" data-i18n="approach_card2_desc">
+                        Flexibilité et réactivité sont nos maîtres mots. Nous itérons rapidement pour livrer de la
+                        valeur en continu.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors group">
+                    <div
+                        class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-6 text-purple-400 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">security</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white" data-i18n="approach_card3_title">Robustesse & Sécurité
+                    </h3>
+                    <p class="text-slate-400 leading-relaxed" data-i18n="approach_card3_desc">
+                        Nous construisons des fondations solides. Nos systèmes sont conçus pour être évolutifs et
+                        sécurisés dès le départ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notre Histoire -->
+    <section id="history" class="py-24 bg-slate-850">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1 space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white" data-i18n="history_title">Notre Histoire</h2>
+                    <div class="w-16 h-1 bg-brand-600 rounded-full"></div>
+                    <p class="text-slate-300 text-lg leading-relaxed" data-i18n="history_p1">
+                        Fondée avec la conviction que la technologie doit servir l'humain, Neo-tech est née de la
+                        rencontre de passionnés du développement et du design.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed" data-i18n="history_p2">
+                        Depuis nos débuts, nous avons accompagné startups et grandes entreprises dans leur
+                        transformation numérique, en gardant toujours la même philosophie :
+                        <span class="text-white font-medium">la simplicité au service de l'efficacité.</span>
+                    </p>
+                    <div class="pt-4">
+                        <div class="flex gap-8 text-center md:text-left">
+                            <div>
+                                <div class="text-3xl font-bold text-brand-500">50+</div>
+                                <div class="text-sm text-slate-500 uppercase tracking-wider mt-1"
+                                    data-i18n="history_stat_projects">Projets Livrés</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-brand-500">5+</div>
+                                <div class="text-sm text-slate-500 uppercase tracking-wider mt-1"
+                                    data-i18n="history_stat_years">Années d'Expertise</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 relative">
+                    <!-- Abstract visual for History -->
+                    <div
+                        class="aspect-square bg-gradient-to-tr from-brand-900 to-slate-800 rounded-2xl p-1 shadow-2xl skew-y-3 opacity-90">
+                        <div class="h-full w-full bg-slate-900 rounded-xl relative overflow-hidden">
+                            <!-- Decorative code lines -->
+                            <div class="absolute top-10 left-10 right-10 bottom-10 space-y-3 opacity-20">
+                                <div class="h-2 w-3/4 bg-slate-500 rounded"></div>
+                                <div class="h-2 w-1/2 bg-slate-500 rounded"></div>
+                                <div class="h-2 w-full bg-slate-500 rounded"></div>
+                                <div class="h-2 w-2/3 bg-slate-500 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="projects_title">Nos Réalisations</h2>
+                    <div class="w-16 h-1 bg-brand-600 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Project 1 & 2 (Same as before but refined styles) -->
+                <div
+                    class="group relative rounded-2xl overflow-hidden bg-slate-800 border border-white/5 hover:border-brand-500/50 transition-colors shadow-lg">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="assets/course-platform.png" alt="Course Platform"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-white">Course Platform</h3>
+                            <span
+                                class="px-3 py-1 text-xs rounded-full bg-brand-900/50 text-brand-300 border border-brand-500/30">Web</span>
+                        </div>
+                        <p class="text-slate-400" data-i18n="project_course_desc">
+                            Une plateforme d'apprentissage complète offrant une expérience utilisateur fluide et
+                            immersive.
+                        </p>
+                        <a href="https://course-platform-d669f.web.app/" target="_blank"
+                            class="inline-flex items-center text-brand-400 hover:text-brand-300 transition-colors mt-4 font-medium">
+                            <span data-i18n="visit_site">Voir le site</span>
+                            <span class="material-symbols-outlined text-sm ml-1">arrow_outward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="group relative rounded-2xl overflow-hidden bg-slate-800 border border-white/5 hover:border-emerald-500/50 transition-colors shadow-lg">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="assets/pmt.png" alt="PMT - SaaS Agile"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-2xl font-bold text-white">PMT</h3>
+                            <span
+                                class="px-3 py-1 text-xs rounded-full bg-emerald-900/30 text-emerald-400 border border-emerald-500/30">SAAS</span>
+                        </div>
+                        <p class="text-slate-400" data-i18n="project_pmt_desc">
+                            Solution SaaS de gestion de projet agile conçue pour optimiser la productivité des équipes.
+                        </p>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="inline-flex items-center text-emerald-500/70 text-sm font-medium">
+                                <span data-i18n="project_moment">Projet du moment</span>
+                                <span class="material-symbols-outlined text-sm ml-1">verified</span>
+                            </div>
+                            <a href="blog.html#pmt-vlogs"
+                                class="inline-flex items-center text-emerald-400 hover:text-emerald-300 transition-colors font-medium">
+                                <span data-i18n="view_devlog">Suivre le Devlog</span>
+                                <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-slate-850">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+                <!-- Left: Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4 text-white" data-i18n="contact_title">Parlons de votre projet
+                        </h2>
+                        <p class="text-slate-400" data-i18n="contact_subtitle">Réservez un créneau de mentorat ou
+                            contactez-nous directement.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 text-slate-300">
+                            <div
+                                class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-brand-400">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                            <span>contact@neo-tech.com</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-slate-300">
+                            <div
+                                class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-brand-400">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                            <span>Paris, France</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="bg-slate-900 p-8 rounded-2xl border border-white/5 shadow-xl">
+                    <form id="bookingForm" class="space-y-6" action="https://formspree.io/f/manrbred" method="POST">
+                        <input type="hidden" name="subject" value="Nouveau créneau de mentorat">
+                        <input type="hidden" name="session_type" id="inputSessionType">
+                        <input type="hidden" name="date" id="inputDate">
+                        <input type="hidden" name="time" id="inputTime">
+
+                        <!-- Step 1: Date -->
+                        <div id="step-date" class="space-y-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <button type="button"
+                                    class="p-2 hover:bg-slate-700 rounded-full transition-colors text-white"
+                                    onclick="Mentorship.changeMonth(-1)">
+                                    <span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+                                </button>
+                                <span class="font-bold text-lg capitalize text-white" id="currentMonthYear"></span>
+                                <button type="button"
+                                    class="p-2 hover:bg-slate-700 rounded-full transition-colors text-white"
+                                    onclick="Mentorship.changeMonth(1)">
+                                    <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-500 mb-2">
+                                <div>L</div>
+                                <div>M</div>
+                                <div>M</div>
+                                <div>J</div>
+                                <div>V</div>
+                                <div>S</div>
+                                <div>D</div>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1" id="calendarGrid">
+                                <!-- JS Generated -->
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-400 mb-1"
+                                        data-i18n="form_email">Email</label>
+                                    <input type="email" name="email" required
+                                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-brand-500 outline-none placeholder-slate-600">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-400 mb-1"
+                                        data-i18n="form_message">Message</label>
+                                    <textarea name="message" rows="3"
+                                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-brand-500 outline-none placeholder-slate-600"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 rounded-lg transition-colors shadow-lg shadow-brand-500/20">
+                            <span data-i18n="form_submit">Envoyer</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-slate-900 border-t border-white/5 text-center text-slate-500 text-sm">
+        <p>&copy; 2024 Neo-tech. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Time Selection Modal -->
+    <div id="timeModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm" onclick="Mentorship.closeModal()"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm p-6 bg-slate-800 rounded-2xl border border-white/10 shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-white">Choisir un horaire</h3>
+                <button onclick="Mentorship.closeModal()" class="text-slate-400 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-sm text-slate-400 mb-4">Disponibilités pour le <span id="modalDateDisplay"
+                        class="text-brand-400 font-medium"></span></p>
+                <div id="timeSlotsGrid" class="grid grid-cols-2 gap-3">
+                    <!-- JS Generated Slots -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
