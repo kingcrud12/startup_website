@@ -102,7 +102,7 @@ const Navigation = {
         const linkPrefix = isBlog ? 'index.html' : '';
 
         header.innerHTML = `
-        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center relative z-50">
             <!-- Logo -->
             <a href="${linkPrefix || '#'}" class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                 <span class="material-symbols-outlined text-brand-500">hub</span>
@@ -125,9 +125,52 @@ const Navigation = {
                     class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/10 text-xs font-semibold">
                     <span id="currentLang">${currentLang.toUpperCase()}</span>
                 </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-white p-1">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
             </div>
         </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu" style="background-color: #0f172a;" class="fixed top-20 left-0 w-full h-[calc(100vh-5rem)] z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-center items-center space-y-8">
+            <a href="${isBlog ? 'index.html' : '#'}" class="text-2xl font-bold text-white hover:text-brand-500 transition-colors" data-i18n="nav_home">Accueil</a>
+            <a href="${isBlog ? 'index.html#approach' : '#approach'}" class="text-2xl font-bold text-white hover:text-brand-500 transition-colors" data-i18n="nav_approach">Notre Approche</a>
+            <a href="${isBlog ? 'index.html#history' : '#history'}" class="text-2xl font-bold text-white hover:text-brand-500 transition-colors" data-i18n="nav_history">Notre Histoire</a>
+            <a href="${isBlog ? 'index.html#projects' : '#projects'}" class="text-2xl font-bold text-white hover:text-brand-500 transition-colors" data-i18n="nav_projects">Projets</a>
+            <a href="blog.html" class="text-2xl font-bold text-white hover:text-brand-500 transition-colors" data-i18n="nav_blog">Blog & Vlogs</a>
+            <a href="${isBlog ? 'index.html#contact' : '#contact'}" class="text-2xl font-bold text-white hover:text-brand-500 transition-colors" data-i18n="nav_contact">Contact</a>
+        </div>
         `;
+
+        // Mobile Menu Toggle Logic
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                menuBtn.innerHTML = '<span class="material-symbols-outlined">close</span>';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                menuBtn.innerHTML = '<span class="material-symbols-outlined">menu</span>';
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close menu when link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('translate-x-full');
+                menuBtn.innerHTML = '<span class="material-symbols-outlined">menu</span>';
+                document.body.style.overflow = '';
+            });
+        });
 
         // Re-attach event listener for language toggle since we replaced the DOM
         document.getElementById('langToggleBtn').addEventListener('click', () => {
